@@ -42,7 +42,7 @@ vim.opt.cmdheight = 1
 -- Default coding textwidth
 vim.opt.textwidth = 100
 -- Highlight the 81st column.
-vim.opt.colorcolumn = { 101 }
+vim.opt.colorcolumn = "101"
 -- No automatic wrapping of lines.
 vim.opt.wrap = false
 -- Use » to mark Tabs and ° to mark trailing whitespace
