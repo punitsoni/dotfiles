@@ -33,10 +33,11 @@ def notify(message, title="AeroSpace"):
 
 
 def move_window(window_id, app_id):
-    ws = WORKSPACE_FOR_APP.get(app_id, DEFAULT_WORKSPACE)
+    ws = WORKSPACE_FOR_APP.get(app_id)
+    if ws is None:
+        # Unassigned app: leave the window where it opened.
+        return None
     subprocess.run(["aerospace", "move-node-to-workspace", ws, "--window-id", window_id])
-    if ws == DEFAULT_WORKSPACE:
-        subprocess.run(["aerospace", "layout", "floating", "--window-id", window_id])
     return ws
 
 
